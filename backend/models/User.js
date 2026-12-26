@@ -20,25 +20,27 @@ const User = {
 
   findByEmail: (email, callback) => {
     console.log('Duke kërkuar email:', email);
-    db.get('SELECT * FROM users WHERE email = ?', [email], (err, row) => {
-      if (err) {
-        console.error('Gabim në kërkimin e email:', err);
-        return callback(err);
-      }
+    try {
+      const stmt = db.prepare('SELECT * FROM users WHERE email = ?');
+      const row = stmt.get(email);
       console.log('Rezultati i kërkimit:', row ? 'U gjet' : 'Nuk u gjet');
       callback(null, row);
-    });
+    } catch (err) {
+      console.error('Gabim në kërkimin e email:', err);
+      callback(err);
+    }
   },
 
   findById: (id, callback) => {
     console.log('Duke kërkuar user me ID:', id);
-    db.get('SELECT * FROM users WHERE id = ?', [id], (err, row) => {
-      if (err) {
-        console.error('Gabim në kërkimin e ID:', err);
-        return callback(err);
-      }
+    try {
+      const stmt = db.prepare('SELECT * FROM users WHERE id = ?');
+      const row = stmt.get(id);
       callback(null, row);
-    });
+    } catch (err) {
+      console.error('Gabim në kërkimin e ID:', err);
+      callback(err);
+    }
   }
 };
 
